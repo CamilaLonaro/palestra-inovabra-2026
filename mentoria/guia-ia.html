@@ -1,0 +1,507 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de IA da Camilla</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Guia de leitura e consulta em uma coluna, com índice fixo de passos e biblioteca de casos filtrável. Identidade do Método LONARO. */
+:root{
+  --bg:#F5F1E9; --surface:#FBF9F5; --areia:#ECE4DA; --ink:#292321; --vinho:#3B1F2B; --muted:#6B605B; --line:#D9D0C7;
+  --accent:#A95443; --accent-soft:#F3DCD4; --pessego:#E8A38B; --ok:#2F6B4F; --code:#EFEAE2;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",Arial,Helvetica,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1F1418; --surface:#2A1C22; --areia:#3A2630; --ink:#F1E8E2; --vinho:#F5F1E9; --muted:#C9B5B8; --line:#4A3540;
+  --accent:#E8A38B; --accent-soft:#4A2E33; --pessego:#E8A38B; --ok:#7CC4A0; --code:#170F12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1F1418; --surface:#2A1C22; --areia:#3A2630; --ink:#F1E8E2; --vinho:#F5F1E9; --muted:#C9B5B8; --line:#4A3540;
+  --accent:#E8A38B; --accent-soft:#4A2E33; --pessego:#E8A38B; --ok:#7CC4A0; --code:#170F12; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding-block:48px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:64px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--vinho);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.015em}
+h2{font-size:clamp(1.6rem,3.6vw,2.3rem)}
+h3{font-size:1.3rem}
+.it{font-style:italic;color:var(--accent)}
+p{margin:0;max-width:66ch}
+.eyebrow{font:700 .75rem/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:1.2rem;color:var(--muted)}
+header{display:grid;gap:18px}
+.logo{font:700 .72rem/1 var(--sans);letter-spacing:.3em;color:var(--accent)}
+.logo span{display:block;margin-top:6px;font:400 1.5rem/1 var(--serif);letter-spacing:0;color:var(--vinho)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px}
+nav.toc a{font:500 .9rem/1 var(--sans);color:var(--vinho);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 14px}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);outline:none}
+section{display:grid;gap:22px;scroll-margin-top:24px}
+.head{display:grid;gap:8px;border-top:2px solid var(--vinho);padding-top:18px}
+.step{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start}
+.step>.n{font:400 2.6rem/1 var(--serif);color:var(--accent)}
+.step>div{display:grid;gap:12px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px;min-width:0}
+.callout{background:var(--areia);border-radius:14px;padding:18px 20px;font:400 1.15rem/1.4 var(--serif);color:var(--vinho)}
+ul.clean{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2>*{min-width:0}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ladder div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:6px;align-content:start}
+.ladder b{font:400 2rem/1 var(--serif);color:var(--accent)}
+.ladder strong{font-family:var(--serif);font-weight:400;font-size:1.15rem;color:var(--vinho)}
+.ladder span{font-size:.92rem;color:var(--muted);line-height:1.4}
+.parts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.parts div{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start}
+.parts b{font:400 1.6rem/1 var(--serif);color:var(--accent)}
+.parts strong{font-size:.95rem}
+.parts span{font-size:.85rem;color:var(--muted);line-height:1.35}
+pre{font-family:var(--mono);font-size:.84rem;line-height:1.55;background:var(--code);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;margin:0;white-space:pre-wrap;word-break:break-word;overflow-x:auto;color:var(--ink)}
+.copy{justify-self:start;font:700 .78rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--vinho);background:var(--pessego);border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+:root[data-theme="dark"] .copy{color:#3B1F2B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .copy{color:#3B1F2B}}
+.copy:focus-visible,.chip:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 .9rem/1 var(--sans);color:var(--vinho);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--vinho);color:var(--bg);border-color:var(--vinho)}
+.cases{display:grid;gap:12px}
+details.case{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+details.case[open]{border-color:var(--accent)}
+details.case summary{cursor:pointer;list-style:none;padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center}
+details.case summary::-webkit-details-marker{display:none}
+summary .t{font:400 1.2rem/1.25 var(--serif);color:var(--vinho)}
+summary .tag{font:700 .68rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);grid-column:1}
+summary .plus{grid-row:1 / span 2;grid-column:2;font:400 1.6rem/1 var(--serif);color:var(--accent)}
+details[open] summary .plus{transform:rotate(45deg)}
+.body{padding:0 20px 20px;display:grid;gap:14px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.meta div{background:var(--bg);border-radius:10px;padding:12px;display:grid;gap:4px}
+.meta b{font:700 .68rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.meta span{font-size:.92rem;line-height:1.4}
+.warn{font-size:.92rem;color:var(--muted);border-left:3px solid var(--pessego);padding-left:12px}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.weeks div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start}
+.weeks b{font:700 .72rem/1 var(--sans);letter-spacing:.14em;color:var(--accent)}
+.weeks h3{font-size:1.15rem}
+.check{display:grid;gap:8px}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:.95rem;line-height:1.4}
+.check input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--surface);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 .7rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);background:var(--areia)}
+.tablewrap{overflow-x:auto}
+footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.92rem;display:grid;gap:6px}
+.count{font-size:.9rem;color:var(--muted)}
+@media (max-width:720px){
+  .grid2,.meta{grid-template-columns:1fr}
+  .ladder,.weeks{grid-template-columns:1fr 1fr}
+  .parts{grid-template-columns:1fr 1fr}
+  .step{grid-template-columns:40px 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="logo">CAMILA<span>LONARO</span></div>
+  <p class="eyebrow">Guia prático · Mentoria Camilla Salinas</p>
+  <h1>Tudo o que você pode fazer <span class="it">com a IA no seu trabalho.</span></h1>
+  <p class="lede">Um passo a passo para começar, um método para pedir bem e uma biblioteca de casos de uso com prompts prontos para copiar. Feito para o seu dia a dia em suporte, integrações e Customer Success.</p>
+  <nav class="toc" aria-label="Índice">
+    <a href="#comecar">1. Começar</a><a href="#contexto">2. Contexto</a><a href="#pedir">3. Pedir bem</a><a href="#conversar">4. Conversar</a><a href="#conferir">5. Conferir</a><a href="#casos">Casos de uso</a><a href="#trilha">Trilha de 30 dias</a><a href="#seguranca">Segurança</a>
+  </nav>
+</header>
+
+<section>
+  <div class="callout">IA sem contexto é só tecnologia. Quanto mais você explica o seu mundo, melhor ela trabalha para você.</div>
+  <div class="ladder" aria-label="Os 4 degraus">
+    <div><b>1</b><strong>Perguntar</strong><span>Tirar dúvidas e pedir explicações.</span></div>
+    <div><b>2</b><strong>Contextualizar</strong><span>Dar papel, contexto e formato.</span></div>
+    <div><b>3</b><strong>Analisar</strong><span>Colar dados e pedir padrões e comparações.</span></div>
+    <div><b>4</b><strong>Construir</strong><span>Pedir uma ferramenta, um painel, um plano pronto.</span></div>
+  </div>
+  <p>Os casos deste guia estão marcados pelo degrau. Comece pelos degraus 1 e 2 e suba quando estiver confortável.</p>
+</section>
+
+<section id="comecar">
+  <div class="head"><p class="eyebrow">Passo 1</p><h2>Escolha a ferramenta e prepare o terreno</h2></div>
+  <div class="step"><span class="n">1</span><div>
+    <h3>Use uma ferramenta, e tenha uma reserva</h3>
+    <p>Claude, ChatGPT e Gemini fazem quase tudo deste guia. Escolha uma como principal. Quando o limite da conta gratuita acabar, continue na outra: o mesmo prompt funciona nas três.</p>
+  </div></div>
+  <div class="step"><span class="n">2</span><div>
+    <h3>Crie um espaço fixo para o seu trabalho</h3>
+    <p>Se a sua ferramenta tiver projetos ou instruções personalizadas, crie um espaço "Meu trabalho" e cole ali a sua ficha de contexto do passo 2. Assim você não precisa se apresentar toda vez.</p>
+  </div></div>
+  <div class="step"><span class="n">3</span><div>
+    <h3>Combine com a sua empresa o que pode usar</h3>
+    <p>Antes de colar qualquer dado do trabalho, confira a política da empresa. Na dúvida, use dados anonimizados ou fictícios, como fizemos na mentoria.</p>
+  </div></div>
+</section>
+
+<section id="contexto">
+  <div class="head"><p class="eyebrow">Passo 2</p><h2>Escreva a sua ficha de contexto uma vez só</h2><p>Esta é a base de tudo. Preencha os colchetes, guarde e cole no início das conversas ou no seu espaço fixo.</p></div>
+  <div class="card">
+<pre id="ficha">SOBRE MIM
+Trabalho com suporte técnico de um ERP para restaurantes (Everest). Recebo chamados pelo Movidesk.
+Tenho cerca de 10 anos de experiência com sistemas, processos e suporte.
+Estou indo para um setor que cuida da ativação e do acompanhamento de integrações de vendas via API com os PDVs.
+Quero crescer para Customer Success e usar IA no meu trabalho.
+
+COMO EU TRABALHO
+- Faço triagem e resolução de chamados
+- Investigo erros de integração (logs, configurações, testes)
+- Preciso de validação do líder técnico antes de enviar casos para o desenvolvimento
+- [o que mais faz parte do seu dia]
+
+COMO QUERO AS RESPOSTAS
+- Linguagem simples e direta
+- Em português
+- Se faltar informação, me pergunte antes de responder
+- Nunca invente números</pre>
+    <button class="copy" type="button" data-copy="ficha">Copiar ficha</button>
+  </div>
+</section>
+
+<section id="pedir">
+  <div class="head"><p class="eyebrow">Passo 3</p><h2>Monte o pedido em cinco partes</h2></div>
+  <div class="parts">
+    <div><b>C</b><strong>Contexto</strong><span>A situação e o que já aconteceu.</span></div>
+    <div><b>P</b><strong>Papel</strong><span>Que especialista a IA deve ser.</span></div>
+    <div><b>T</b><strong>Tarefa</strong><span>O que exatamente você quer.</span></div>
+    <div><b>F</b><strong>Formato</strong><span>Tabela, tópicos, e-mail, tamanho.</span></div>
+    <div><b>R</b><strong>Restrições</strong><span>Tom, público, o que evitar.</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><p class="eyebrow">Pedido fraco</p><pre>Me ajuda com um relatório dos chamados.</pre><p class="count">A resposta vem genérica, porque a IA não sabe para quem é nem o que você quer mostrar.</p></div>
+    <div class="card"><p class="eyebrow">Pedido forte</p><pre>[C] Minha gestora quer entender o que trava a fila.
+[P] Aja como analista de operações de suporte.
+[T] Encontre os 3 principais padrões nos chamados abaixo.
+[F] Tabela (padrão | quantidade | impacto) e 3 recomendações.
+[R] Linguagem executiva, 1 página, sem inventar números.</pre></div>
+  </div>
+</section>
+
+<section id="conversar">
+  <div class="head"><p class="eyebrow">Passo 4</p><h2>Converse: a primeira resposta é rascunho</h2><p>O melhor resultado vem na segunda ou terceira volta. Use estas frases para ajustar.</p></div>
+  <div class="tablewrap"><table>
+    <tr><th>Quando a resposta…</th><th>Diga</th></tr>
+    <tr><td>Está longa demais</td><td>"Deixe em 5 linhas, só o essencial."</td></tr>
+    <tr><td>Está genérica</td><td>"Use os dados que eu passei. Dê exemplos concretos do meu caso."</td></tr>
+    <tr><td>Está no tom errado</td><td>"Reescreva com tom mais executivo" ou "mais acolhedor para o cliente".</td></tr>
+    <tr><td>Parece incompleta</td><td>"O que está faltando para isso ficar melhor?"</td></tr>
+    <tr><td>Você não sabe o que pedir</td><td>"Antes de responder, me faça 3 perguntas."</td></tr>
+    <tr><td>Precisa de outra visão</td><td>"Revise como se você fosse minha gestora. O que ela questionaria?"</td></tr>
+  </table></div>
+</section>
+
+<section id="conferir">
+  <div class="head"><p class="eyebrow">Passo 5</p><h2>Confira antes de usar: "Como sabemos disso?"</h2></div>
+  <p>Na nossa sessão de 27/10, a IA contou 112 bugs e 58 chamados de ruído na planilha. Na recontagem, eram 102 bugs e 47 chamados de ruído. A análise estava no caminho certo, mas o número precisava de conferência.</p>
+  <div class="grid2">
+    <div class="card"><h3>Sempre confira</h3><ul class="clean"><li>Números, contagens e percentuais</li><li>Nomes de clientes, datas e códigos</li><li>Regras fiscais e técnicas</li></ul></div>
+    <div class="card"><h3>Como conferir rápido</h3><ul class="clean"><li>Filtre a planilha e conte você mesma</li><li>Peça: "mostre de onde tirou cada número"</li><li>Compare com a documentação oficial</li></ul></div>
+  </div>
+</section>
+
+<section id="casos">
+  <div class="head"><p class="eyebrow">Biblioteca</p><h2>Casos de uso para o seu dia a dia</h2><p>Escolha uma área, abra o caso e copie o prompt. Cada caso diz quando usar, o que esperar e o cuidado necessário.</p></div>
+  <div class="chips" role="group" aria-label="Filtrar casos">
+    <button class="chip" type="button" data-f="todos" aria-pressed="true">Todos</button>
+    <button class="chip" type="button" data-f="org" aria-pressed="false">Organização</button>
+    <button class="chip" type="button" data-f="sup" aria-pressed="false">Suporte e chamados</button>
+    <button class="chip" type="button" data-f="api" aria-pressed="false">Integrações e API</button>
+    <button class="chip" type="button" data-f="cs" aria-pressed="false">Customer Success</button>
+    <button class="chip" type="button" data-f="com" aria-pressed="false">Comunicação</button>
+    <button class="chip" type="button" data-f="car" aria-pressed="false">Carreira e aprendizado</button>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="cases" id="cases">
+
+    <details class="case" data-cat="org"><summary><span class="t">Organizar a semana e as prioridades</span><span class="tag">Organização · degrau 2</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>Segunda de manhã, ou quando chegar uma urgência e tudo mudar.</span></div><div><b>Você recebe</b><span>Um plano de semana com blocos de foco e o que pode esperar.</span></div><div><b>Degrau</b><span>2 · contextualizar</span></div></div>
+<pre id="c1">Aja como especialista em produtividade para quem trabalha com suporte técnico.
+Esta é a minha semana: [cole suas reuniões, chamados abertos, entregas e prazos].
+Monte um plano de segunda a sexta com:
+1. Blocos de foco para o que é importante e não urgente
+2. Janelas para atendimento e imprevistos
+3. As 3 prioridades da semana, em ordem
+Formato: tabela por dia.
+Quando eu disser "chegou uma urgência: [descrição]", reorganize o plano e diga o que sai ou é adiado.</pre>
+      <button class="copy" type="button" data-copy="c1">Copiar prompt</button>
+    </div></details>
+
+    <details class="case" data-cat="org"><summary><span class="t">Preparar a passagem de bastão e as reuniões</span><span class="tag">Organização · degrau 2</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>Antes de reuniões de acompanhamento ou ao passar atividades para alguém.</span></div><div><b>Você recebe</b><span>Pauta, roteiro de condução e checklist de transição.</span></div><div><b>Degrau</b><span>2 · contextualizar</span></div></div>
+<pre id="c2">Estou passando minhas atividades para um colega e quero conduzir a transição com clareza.
+Minhas atividades são: [liste].
+Crie:
+1. Um checklist de passagem com o que ele precisa saber, acessar e praticar
+2. Uma pauta de reunião de 30 minutos para alinharmos o andamento
+3. Três frases para eu me posicionar quando decisões forem tomadas sem o meu contexto
+Tom profissional e colaborativo.</pre>
+      <button class="copy" type="button" data-copy="c2">Copiar prompt</button>
+    </div></details>
+
+    <details class="case" data-cat="sup"><summary><span class="t">Analisar a fila de chamados e criar indicadores</span><span class="tag">Suporte · degrau 3</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>Uma vez por semana, com o export do relatório personalizado do Movidesk.</span></div><div><b>Você recebe</b><span>Padrões por cliente, módulo e causa raiz, e o que é ruído.</span></div><div><b>Degrau</b><span>3 · analisar</span></div></div>
+<pre id="c3">Aja como analista de operações de suporte.
+Abaixo está a lista de chamados do período (dados anonimizados).
+1. Antes de concluir, me diga o que cada coluna significa e o que parece ruído
+2. Mostre os padrões por cliente, módulo e causa raiz
+3. Separe o que é evitável (dúvida, engano, teste) do que depende do desenvolvimento
+4. Sugira 3 indicadores para acompanhar toda semana
+Mostre de onde vem cada número. Não invente dados.
+
+DADOS:
+[cole aqui]</pre>
+      <button class="copy" type="button" data-copy="c3">Copiar prompt</button>
+      <p class="warn">Foi o que fizemos com os 316 chamados. Confira as contagens com o filtro da planilha.</p>
+    </div></details>
+
+    <details class="case" data-cat="sup"><summary><span class="t">Montar a proposta de triagem de ruído</span><span class="tag">Suporte · degrau 3</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>Depois da análise da fila, para levar uma proposta à gestora.</span></div><div><b>Você recebe</b><span>Diagnóstico, regras por origem, piloto de 4 semanas e meta.</span></div><div><b>Degrau</b><span>3 · analisar</span></div></div>
+<pre id="c4">Com base na análise dos chamados, monte uma proposta para reduzir o ruído na entrada da fila.
+Inclua:
+1. Diagnóstico: quanto é ruído hoje e de quais origens vem (teste, engano, chat vazio, duplicado)
+2. Uma regra simples por origem
+3. Um piloto de 4 semanas, semana a semana
+4. Indicadores de antes e depois, com meta
+Formato: proposta de 1 página para a gestora. Baixo esforço primeiro.</pre>
+      <button class="copy" type="button" data-copy="c4">Copiar prompt</button>
+    </div></details>
+
+    <details class="case" data-cat="sup"><summary><span class="t">Classificar e priorizar um chamado novo</span><span class="tag">Suporte · degrau 2</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>Na triagem, quando o chamado é confuso ou longo.</span></div><div><b>Você recebe</b><span>Resumo, categoria provável, urgência e perguntas que faltam.</span></div><div><b>Degrau</b><span>2 · contextualizar</span></div></div>
+<pre id="c5">Aja como analista de triagem de suporte de ERP.
+Leia o chamado abaixo (sem dados de cliente) e me diga:
+1. Resumo em 2 linhas
+2. Tipo provável: dúvida, erro, solicitação de serviço ou evolução
+3. Urgência (alta, média, baixa) e por quê
+4. As perguntas que preciso fazer ao cliente antes de agir
+
+CHAMADO:
+[cole aqui]</pre>
+      <button class="copy" type="button" data-copy="c5">Copiar prompt</button>
+    </div></details>
+
+    <details class="case" data-cat="api"><summary><span class="t">Entender um erro de API ou um log</span><span class="tag">Integrações · degrau 3</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>Vendas do PDV não chegaram e o log mostra um erro.</span></div><div><b>Você recebe</b><span>O que o erro significa e se você resolve ou escala.</span></div><div><b>Degrau</b><span>3 · analisar</span></div></div>
+<pre id="c6">Aja como especialista em integrações de API explicando para alguém do suporte.
+As vendas de uma loja não estão chegando pela integração com o PDV. Abaixo está o log (sem senhas ou tokens).
+1. Explique cada erro em linguagem simples
+2. Diga o que eu consigo verificar ou corrigir no suporte
+3. Diga o que precisa ir para o desenvolvimento ou para o parceiro
+Formato: tabela (erro | significado | quem resolve | próxima ação).
+Se não tiver certeza, diga o que preciso checar.
+
+LOG:
+[cole aqui]</pre>
+      <button class="copy" type="button" data-copy="c6">Copiar prompt</button>
+      <p class="warn">Fica muito mais preciso quando você cola junto um trecho da documentação oficial da API.</p>
+    </div></details>
+
+    <details class="case" data-cat="api"><summary><span class="t">Escrever o chamado para o desenvolvimento</span><span class="tag">Integrações · degrau 2</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>Antes de mandar um caso para o líder técnico validar.</span></div><div><b>Você recebe</b><span>Um chamado completo, que poupa idas e voltas.</span></div><div><b>Degrau</b><span>2 · contextualizar</span></div></div>
+<pre id="c7">Transforme minhas anotações abaixo em um chamado técnico claro para o time de desenvolvimento.
+Estrutura:
+1. Problema em uma frase
+2. Impacto (quantos clientes ou lojas, desde quando)
+3. Passo a passo para reproduzir
+4. O que já testei e o resultado
+5. Evidências (trechos de log, prints descritos)
+6. O que preciso do desenvolvimento
+Seja objetiva. Não acrescente nada que não esteja nas anotações.
+
+ANOTAÇÕES:
+[cole aqui]</pre>
+      <button class="copy" type="button" data-copy="c7">Copiar prompt</button>
+    </div></details>
+
+    <details class="case" data-cat="api"><summary><span class="t">Criar um checklist de monitoramento diário</span><span class="tag">Integrações · degrau 4</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>Para sair do "só vejo quando o cliente reclama".</span></div><div><b>Você recebe</b><span>Uma rotina de checagem e uma planilha de acompanhamento.</span></div><div><b>Degrau</b><span>4 · construir</span></div></div>
+<pre id="c8">Hoje só descubro que as vendas de uma loja não chegaram pela API quando o cliente reclama.
+Crie uma rotina de monitoramento diário que eu consiga fazer em 15 minutos, com:
+1. O que checar e em que ordem
+2. Os sinais de alerta
+3. Uma planilha modelo para registrar loja, data, status e ação
+4. Como mostrar isso para a gestora no fim do mês
+Use só ferramentas simples, como planilha.</pre>
+      <button class="copy" type="button" data-copy="c8">Copiar prompt</button>
+    </div></details>
+
+    <details class="case" data-cat="cs"><summary><span class="t">Criar artigos de ajuda para o cliente</span><span class="tag">Customer Success · degrau 2</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>O mesmo tipo de dúvida chega várias vezes. Na planilha, foram 27 por falta de conhecimento.</span></div><div><b>Você recebe</b><span>Um artigo passo a passo que o cliente entende sozinho.</span></div><div><b>Degrau</b><span>2 · contextualizar</span></div></div>
+<pre id="c9">Aja como redatora de base de conhecimento para clientes de um ERP.
+Transforme a solução abaixo em um artigo de ajuda para o cliente final, com:
+1. Título em forma de pergunta
+2. Quando usar
+3. Passo a passo numerado
+4. Erros comuns e como evitar
+Linguagem simples, sem termos técnicos internos.
+
+SOLUÇÃO QUE EU APLIQUEI:
+[descreva]</pre>
+      <button class="copy" type="button" data-copy="c9">Copiar prompt</button>
+    </div></details>
+
+    <details class="case" data-cat="cs"><summary><span class="t">Montar o roteiro de onboarding de um cliente</span><span class="tag">Customer Success · degrau 2</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>No setor novo, ao ativar a integração de vendas de um cliente.</span></div><div><b>Você recebe</b><span>As etapas do onboarding, o checklist e as mensagens.</span></div><div><b>Degrau</b><span>2 · contextualizar</span></div></div>
+<pre id="c10">Aja como gestora de Customer Success.
+Vou acompanhar clientes que acabaram de ativar a integração de vendas entre o PDV e o ERP via API.
+Crie um roteiro de onboarding para os primeiros 30 dias, com:
+1. Etapas e marcos (dia 1, semana 1, semana 2, dia 30)
+2. Checklist do que validar em cada etapa
+3. Mensagens curtas para enviar ao cliente em cada marco
+4. Sinais de risco que pedem contato imediato</pre>
+      <button class="copy" type="button" data-copy="c10">Copiar prompt</button>
+    </div></details>
+
+    <details class="case" data-cat="cs"><summary><span class="t">Construir um painel de saúde de clientes</span><span class="tag">Customer Success · degrau 4</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>Para treinar CS ou mostrar em entrevista o que você sabe fazer.</span></div><div><b>Você recebe</b><span>Um painel interativo funcionando, sem programar.</span></div><div><b>Degrau</b><span>4 · construir</span></div></div>
+<pre id="c11">Crie um painel interativo de Saúde de Clientes para um time de Customer Success de um ERP para restaurantes.
+Use dados FICTÍCIOS de 12 clientes: nome, plano, dias desde o último chamado, chamados abertos, uso dos módulos (%), integração de vendas funcionando (sim/não).
+Calcule um health score de 0 a 100 e classifique em Saudável, Atenção e Risco.
+Mostre um resumo no topo, a lista ordenada por risco e, ao clicar em um cliente, a próxima ação recomendada.
+Em português, visual limpo.</pre>
+      <button class="copy" type="button" data-copy="c11">Copiar prompt</button>
+      <p class="warn">Funciona melhor em ferramentas que mostram páginas interativas na própria conversa, como o Claude.</p>
+    </div></details>
+
+    <details class="case" data-cat="com"><summary><span class="t">Responder um cliente insatisfeito</span><span class="tag">Comunicação · degrau 2</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>Quando o cliente está frustrado e você quer acertar o tom.</span></div><div><b>Você recebe</b><span>Duas versões de resposta: uma direta e uma acolhedora.</span></div><div><b>Degrau</b><span>2 · contextualizar</span></div></div>
+<pre id="c12">O cliente abaixo está insatisfeito porque [situação]. O que já foi feito: [ações]. O próximo passo é: [passo e prazo].
+Escreva duas versões de resposta:
+1. Direta e objetiva
+2. Mais acolhedora
+Ambas devem reconhecer o problema, dizer o que já foi feito e dar um prazo realista. Sem promessas que eu não posso cumprir.</pre>
+      <button class="copy" type="button" data-copy="c12">Copiar prompt</button>
+    </div></details>
+
+    <details class="case" data-cat="com"><summary><span class="t">Transformar análise em resumo para a gestora</span><span class="tag">Comunicação · degrau 2</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>Toda vez que você descobrir algo nos dados. É assim que o seu trabalho aparece.</span></div><div><b>Você recebe</b><span>Um e-mail ou mensagem de 5 linhas com achados e recomendação.</span></div><div><b>Degrau</b><span>2 · contextualizar</span></div></div>
+<pre id="c13">Com base na análise abaixo, escreva uma mensagem de no máximo 5 linhas para a minha gestora com:
+1. Os 3 principais achados, com números
+2. Uma recomendação de baixo esforço
+3. O que eu preciso dela (aprovação, acesso ou conversa)
+Tom executivo e confiante, sem exageros.
+
+ANÁLISE:
+[cole aqui]</pre>
+      <button class="copy" type="button" data-copy="c13">Copiar prompt</button>
+    </div></details>
+
+    <details class="case" data-cat="com"><summary><span class="t">Documentar um processo de ponta a ponta</span><span class="tag">Comunicação · degrau 3</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>Para treinar alguém ou mostrar onde o fluxo trava.</span></div><div><b>Você recebe</b><span>O fluxo em etapas, com responsáveis, esperas e gargalos.</span></div><div><b>Degrau</b><span>3 · analisar</span></div></div>
+<pre id="c14">Vou descrever como um processo acontece hoje, do jeito que eu faço. Organize em:
+1. Etapas numeradas, com quem faz cada uma
+2. Onde há espera ou dependência de outra pessoa
+3. Onde o fluxo costuma travar
+4. Duas melhorias de baixo esforço
+Depois, desenhe o fluxo como um diagrama simples.
+
+COMO O PROCESSO ACONTECE:
+[descreva com suas palavras]</pre>
+      <button class="copy" type="button" data-copy="c14">Copiar prompt</button>
+    </div></details>
+
+    <details class="case" data-cat="car"><summary><span class="t">Atualizar o LinkedIn e o seu pitch</span><span class="tag">Carreira · degrau 2</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>Agora, e a cada nova conquista.</span></div><div><b>Você recebe</b><span>Resumo do LinkedIn, pitch de 30 segundos e conquistas.</span></div><div><b>Degrau</b><span>2 · contextualizar</span></div></div>
+<pre id="c15">Aja como especialista em carreira e LinkedIn.
+Use a minha ficha de contexto e estas conquistas reais: [liste, por exemplo a análise dos chamados e a proposta de triagem].
+Escreva:
+1. Um resumo de LinkedIn com até 120 palavras
+2. Um pitch de 30 segundos
+3. Três conquistas no formato situação, ação e resultado
+Tom confiante e humano. Não invente cargos nem números. Se faltar informação, me pergunte.</pre>
+      <button class="copy" type="button" data-copy="c15">Copiar prompt</button>
+    </div></details>
+
+    <details class="case" data-cat="car"><summary><span class="t">Treinar para uma entrevista de CS</span><span class="tag">Carreira · degrau 2</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>Antes de uma conversa sobre vaga ou promoção.</span></div><div><b>Você recebe</b><span>Uma simulação com perguntas e feedback.</span></div><div><b>Degrau</b><span>2 · contextualizar</span></div></div>
+<pre id="c16">Simule uma entrevista para uma vaga de Customer Success.
+Faça UMA pergunta por vez, como uma recrutadora faria.
+Depois de cada resposta minha, dê um feedback curto: o que ficou bom e como melhorar.
+Ao final de 6 perguntas, me diga meus 2 pontos fortes e 2 pontos a treinar.
+Vaga (se tiver): [cole a descrição]</pre>
+      <button class="copy" type="button" data-copy="c16">Copiar prompt</button>
+    </div></details>
+
+    <details class="case" data-cat="car"><summary><span class="t">Aprender um assunto novo rápido</span><span class="tag">Aprendizado · degrau 1</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>Para entender um termo, uma regra ou uma área nova.</span></div><div><b>Você recebe</b><span>Explicação simples, exemplo do seu mundo e um teste.</span></div><div><b>Degrau</b><span>1 · perguntar</span></div></div>
+<pre id="c17">Me explique [assunto] como se eu fosse uma profissional de suporte técnico que nunca estudou isso.
+1. Explicação em 5 linhas
+2. Um exemplo do dia a dia de um ERP ou de atendimento
+3. Três perguntas de múltipla escolha para eu testar se entendi
+Corrija minhas respostas depois.</pre>
+      <button class="copy" type="button" data-copy="c17">Copiar prompt</button>
+    </div></details>
+
+    <details class="case" data-cat="car"><summary><span class="t">Pesquisar o mercado da área que você quer</span><span class="tag">Carreira · degrau 3</span><span class="plus" aria-hidden="true">+</span></summary><div class="body">
+      <div class="meta"><div><b>Quando</b><span>Para decidir para onde ir e o que estudar.</span></div><div><b>Você recebe</b><span>Tendências, perfis disputados e um plano de estudo, com fontes.</span></div><div><b>Degrau</b><span>3 · analisar</span></div></div>
+<pre id="c18">Faça uma pesquisa sobre o futuro das áreas de suporte e Customer Success para os próximos anos.
+1. Principais tendências, incluindo o papel da IA
+2. O que tende a ser automatizado e o que continua humano
+3. Os perfis profissionais mais procurados
+4. Um plano de estudo de 90 dias para quem vem do suporte técnico
+Cite as fontes de cada informação, com link. Não use fontes que você não consegue indicar.</pre>
+      <button class="copy" type="button" data-copy="c18">Copiar prompt</button>
+      <p class="warn">Abra os links das fontes antes de usar qualquer dado em apresentação.</p>
+    </div></details>
+
+  </div>
+</section>
+
+<section id="trilha">
+  <div class="head"><p class="eyebrow">Para praticar</p><h2>Trilha de 30 dias</h2><p>Um caso por dia útil, com 15 a 20 minutos. Marque o que já fez: o progresso fica salvo neste navegador.</p></div>
+  <div class="weeks check">
+    <div><b>SEMANA 1</b><h3>Base</h3>
+      <label><input type="checkbox" id="w1a"><span>Escrever a ficha de contexto</span></label>
+      <label><input type="checkbox" id="w1b"><span>Organizar a semana com a IA</span></label>
+      <label><input type="checkbox" id="w1c"><span>Aprender um assunto novo</span></label></div>
+    <div><b>SEMANA 2</b><h3>Suporte</h3>
+      <label><input type="checkbox" id="w2a"><span>Classificar 3 chamados</span></label>
+      <label><input type="checkbox" id="w2b"><span>Entender um erro de API</span></label>
+      <label><input type="checkbox" id="w2c"><span>Escrever um chamado para desenvolvimento</span></label></div>
+    <div><b>SEMANA 3</b><h3>Dados</h3>
+      <label><input type="checkbox" id="w3a"><span>Analisar o export da fila</span></label>
+      <label><input type="checkbox" id="w3b"><span>Conferir os números na planilha</span></label>
+      <label><input type="checkbox" id="w3c"><span>Mandar o resumo para a gestora</span></label></div>
+    <div><b>SEMANA 4</b><h3>Construir</h3>
+      <label><input type="checkbox" id="w4a"><span>Criar um artigo de ajuda</span></label>
+      <label><input type="checkbox" id="w4b"><span>Montar o painel de saúde de clientes</span></label>
+      <label><input type="checkbox" id="w4c"><span>Atualizar o LinkedIn</span></label></div>
+  </div>
+</section>
+
+<section id="seguranca">
+  <div class="head"><p class="eyebrow">Inegociável</p><h2>Regras de segurança</h2></div>
+  <div class="grid2">
+    <div class="card"><h3>Nunca cole</h3><ul class="clean"><li>Senhas, tokens e chaves de API</li><li>CPF, CNPJ e dados pessoais de clientes</li><li>Contratos e documentos internos sem autorização</li></ul></div>
+    <div class="card"><h3>Sempre faça</h3><ul class="clean"><li>Troque nomes por "Cliente A" e "Filial 1"</li><li>Confira a política da empresa sobre ferramentas de IA</li><li>Revise antes de enviar qualquer texto gerado</li></ul></div>
+  </div>
+  <div class="callout">A IA acelera o trabalho. Quem decide o que importa, e quem responde pelo resultado, é você.</div>
+</section>
+
+<footer>
+  <p><strong>Método LONARO</strong> · Camila Lonaro · lonaro.inspiracoes@gmail.com</p>
+  <p>Tecnologia executa. Liderança forma.</p>
+</footer>
+</div>
+
+<script>
+function copyFrom(id,btn){const el=document.getElementById(id);const label=btn.textContent;
+  const ok=()=>{btn.textContent="Copiado";setTimeout(()=>btn.textContent=label,1500)};
+  const sel=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent="Texto selecionado: Ctrl+C"};
+  try{navigator.clipboard.writeText(el.textContent).then(ok,sel)}catch(e){sel()}}
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>copyFrom(b.dataset.copy,b)));
+const chips=[...document.querySelectorAll(".chip")],cases=[...document.querySelectorAll(".case")];
+function filter(f){chips.forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===f?"true":"false"));let n=0;
+  cases.forEach(c=>{const show=f==="todos"||c.dataset.cat===f;c.hidden=!show;if(show)n++});
+  document.getElementById("count").textContent=n+(n===1?" caso":" casos");}
+chips.forEach(c=>c.addEventListener("click",()=>filter(c.dataset.f)));filter("todos");
+document.querySelectorAll(".check input").forEach(cb=>{try{if(localStorage.getItem("guia-"+cb.id)==="1")cb.checked=true}catch(e){}
+  cb.addEventListener("change",()=>{try{localStorage.setItem("guia-"+cb.id,cb.checked?"1":"0")}catch(e){}})});
+</script>
+</html>

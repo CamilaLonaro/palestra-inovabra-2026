@@ -1,0 +1,398 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encerramento Mentoria Camilla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Identidade do Portfólio Método LONARO: vinho, marfim, areia, pêssego, coral. Slides 16:9 para apresentar na tela. */
+:root{color-scheme:dark;
+  --vinho:#3B1F2B; --vinho2:#512B39; --marfim:#F5F1E9; --areia:#ECE4DA; --papel:#FBF9F5;
+  --pessego:#E8A38B; --coral:#A95443; --tinta:#292321; --cinza:#6B605B; --linha:#D9D0C7;
+  --claro-sobre-vinho:#E6D7D2; --suave-sobre-vinho:#C9B5B8; --fundo:#1F1418;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--fundo);font-family:var(--sans);color:var(--tinta)}
+p,h1,h2,h3,h4,ul,ol{margin:0;padding:0} ul,ol{list-style:none}
+.deck{height:100%;display:grid;grid-template-rows:auto 1fr auto auto}
+.stage{position:relative;overflow:hidden;display:grid;place-items:center;padding:2vh 2vw}
+.slide{display:none;position:relative;width:min(100%,calc((100vh - 120px)*16/9));aspect-ratio:16/9;max-height:100%;container-type:inline-size;background:var(--marfim);border-radius:6px;box-shadow:0 18px 50px #0006;overflow:hidden}
+.slide.on{display:block}
+.in{--u:calc(100cqw / 1600);position:absolute;inset:0;padding:calc(var(--u)*80) calc(var(--u)*100) calc(var(--u)*110);display:flex;flex-direction:column;gap:calc(var(--u)*22)}
+.dark{background:var(--vinho)}
+.eyebrow{font:700 calc(var(--u)*20)/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--coral)}
+.dark .eyebrow{color:var(--pessego)}
+h1,h2{font-family:var(--serif);font-weight:400;color:var(--vinho);letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:calc(var(--u)*120);line-height:1}
+h2{font-size:calc(var(--u)*68);line-height:1.06}
+.dark h1,.dark h2{color:var(--marfim)}
+.ac{color:var(--coral)} .dark .ac{color:var(--pessego)} .it{font-style:italic}
+.lead{font-size:calc(var(--u)*30);line-height:1.45;color:var(--cinza);max-width:60ch}
+.dark .lead{color:var(--claro-sobre-vinho)}
+.grow{flex:1}
+.foot{--u:calc(100cqw / 1600);position:absolute;left:calc(var(--u)*100);right:calc(var(--u)*100);bottom:calc(var(--u)*44);display:flex;justify-content:space-between;font:700 calc(var(--u)*16)/1 var(--sans);letter-spacing:.14em;color:var(--cinza)}
+.dark .foot{color:var(--suave-sobre-vinho)}
+.logo small{display:block;font:700 calc(var(--u)*20)/1 var(--sans);letter-spacing:.3em;color:var(--pessego);margin-bottom:calc(var(--u)*10)}
+.logo span{font:400 calc(var(--u)*40)/1 var(--serif);color:var(--marfim);border-bottom:calc(var(--u)*4) solid var(--pessego);padding-bottom:calc(var(--u)*6)}
+.quote{font:400 italic calc(var(--u)*64)/1.15 var(--serif);color:var(--vinho);text-wrap:balance;max-width:24ch}
+.rule{height:calc(var(--u)*4);width:calc(var(--u)*120);background:var(--coral)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*40)}
+.cols>*{min-width:0}
+.callout{background:var(--areia);border-radius:calc(var(--u)*16);padding:calc(var(--u)*26) calc(var(--u)*32);font:400 calc(var(--u)*32)/1.3 var(--serif);color:var(--vinho)}
+.closing{font:400 calc(var(--u)*34)/1.3 var(--serif);color:var(--coral)}
+.dark .closing{color:var(--pessego)}
+/* etapas */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0 calc(var(--u)*40);border-top:1px solid var(--linha)}
+.steps li{display:grid;grid-template-columns:calc(var(--u)*72) 1fr;gap:calc(var(--u)*16);padding:calc(var(--u)*22) 0;border-bottom:1px solid var(--linha);align-items:start}
+.steps .L{font:400 calc(var(--u)*72)/.9 var(--serif);color:var(--coral)}
+.steps h4{font:700 calc(var(--u)*19)/1 var(--sans);letter-spacing:.12em;color:var(--vinho)}
+.steps p{margin-top:calc(var(--u)*8);font-size:calc(var(--u)*22);line-height:1.35;color:var(--cinza)}
+.steps li.lit .L{color:var(--vinho)} .steps li.lit{background:linear-gradient(90deg,var(--areia),transparent)}
+.steps li.dim{opacity:.4}
+/* camadas RLC */
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*14)}
+.layer{display:grid;grid-template-columns:calc(var(--u)*64) 1fr;gap:calc(var(--u)*16);background:var(--vinho2);border:1px solid #ffffff1f;border-radius:calc(var(--u)*14);padding:calc(var(--u)*18) calc(var(--u)*22)}
+.layer .n{font:400 calc(var(--u)*44)/1 var(--serif);color:var(--pessego)}
+.layer h4{font:400 calc(var(--u)*28)/1.15 var(--serif);color:var(--marfim)}
+.layer p{margin-top:calc(var(--u)*6);font-size:calc(var(--u)*20);line-height:1.4;color:var(--claro-sobre-vinho)}
+/* blocos da leitura */
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*14)}
+.blocks div{background:var(--papel);border:1px solid var(--linha);border-radius:calc(var(--u)*14);padding:calc(var(--u)*22) calc(var(--u)*24);display:grid;gap:calc(var(--u)*8);align-content:start}
+.blocks b{font:700 calc(var(--u)*17)/1 var(--sans);letter-spacing:.14em;color:var(--coral)}
+.blocks p{font:400 calc(var(--u)*26)/1.3 var(--serif);color:var(--vinho)}
+/* prompt */
+pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:calc(var(--u)*19);line-height:1.5;background:var(--papel);border:1px solid var(--linha);border-left:calc(var(--u)*5) solid var(--coral);border-radius:calc(var(--u)*12);padding:calc(var(--u)*22) calc(var(--u)*26);margin:0;white-space:pre-wrap;color:var(--tinta)}
+.copy{align-self:flex-start;font:700 calc(var(--u)*18)/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--vinho);background:var(--pessego);border:0;border-radius:999px;padding:calc(var(--u)*12) calc(var(--u)*22);cursor:pointer}
+/* tabelas */
+table{border-collapse:collapse;width:100%;font-size:calc(var(--u)*22)}
+th,td{text-align:left;padding:calc(var(--u)*14) calc(var(--u)*16);border-bottom:1px solid var(--linha);vertical-align:top}
+th{font:700 calc(var(--u)*16)/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+td:first-child{font-family:var(--serif);color:var(--vinho);font-size:calc(var(--u)*24)}
+.pill{display:inline-block;font:700 calc(var(--u)*15)/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:calc(var(--u)*8) calc(var(--u)*12);border-radius:999px;white-space:nowrap}
+.pill.pe{background:#F3DCD4;color:var(--coral)} .pill.ps{background:var(--areia);color:var(--cinza)} .pill.ev{background:var(--vinho);color:var(--marfim)}
+/* matriz */
+.matrix{display:grid;grid-template-columns:calc(var(--u)*40) 1fr 1fr;grid-template-rows:1fr 1fr calc(var(--u)*30);gap:calc(var(--u)*12);flex:1}
+.q{background:var(--papel);border:1px solid var(--linha);border-radius:calc(var(--u)*14);padding:calc(var(--u)*20) calc(var(--u)*24);display:grid;gap:calc(var(--u)*8);align-content:start}
+.q h4{font:700 calc(var(--u)*16)/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.q p{font:400 calc(var(--u)*26)/1.3 var(--serif);color:var(--vinho)}
+.q.best{background:var(--vinho);border-color:var(--vinho)} .q.best h4{color:var(--pessego)} .q.best p{color:var(--marfim)}
+.axis{font:700 calc(var(--u)*15)/1 var(--sans);letter-spacing:.14em;color:var(--cinza);display:grid;place-items:center}
+.axis.y{writing-mode:vertical-rl;transform:rotate(180deg)}
+/* listas */
+.items{display:flex;flex-direction:column}
+.items li{padding:calc(var(--u)*20) 0;border-top:1px solid var(--linha);display:grid;grid-template-columns:calc(var(--u)*70) 1fr;gap:calc(var(--u)*16);align-items:baseline}
+.items li:last-child{border-bottom:1px solid var(--linha)}
+.items .n{font:400 calc(var(--u)*44)/1 var(--serif);color:var(--coral)}
+.items h4{font:400 calc(var(--u)*34)/1.2 var(--serif);color:var(--vinho)}
+.items p{margin-top:calc(var(--u)*6);font-size:calc(var(--u)*22);line-height:1.4;color:var(--cinza)}
+.dark .items li{border-color:#ffffff2e} .dark .items h4{color:var(--marfim)} .dark .items p{color:var(--claro-sobre-vinho)} .dark .items .n{color:var(--pessego)}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*18)}
+.mod{background:var(--papel);border:1px solid var(--linha);border-radius:calc(var(--u)*16);padding:calc(var(--u)*26) calc(var(--u)*28);display:grid;gap:calc(var(--u)*10);align-content:start}
+.mod .t{font:700 calc(var(--u)*17)/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.mod li{font-size:calc(var(--u)*24);line-height:1.4;color:var(--tinta);display:grid;grid-template-columns:calc(var(--u)*30) 1fr}
+.mod li::before{content:"—";color:var(--coral)}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*18)}
+.offer{border:1px solid #ffffff2e;border-radius:calc(var(--u)*16);padding:calc(var(--u)*24) calc(var(--u)*26);display:grid;gap:calc(var(--u)*10);align-content:start;background:var(--vinho2)}
+.offer .k{font:700 calc(var(--u)*17)/1 var(--sans);letter-spacing:.14em;color:var(--pessego)}
+.offer h4{font:400 calc(var(--u)*30)/1.2 var(--serif);color:var(--marfim)}
+.contact{display:flex;flex-wrap:wrap;gap:calc(var(--u)*14) calc(var(--u)*48);border-top:1px solid #ffffff2e;padding-top:calc(var(--u)*22);font-size:calc(var(--u)*26);color:var(--marfim)}
+.contact span b{color:var(--pessego);font-weight:500}
+/* barra de controle */
+.bar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#160E11;color:var(--suave-sobre-vinho);font-size:.9rem;flex-wrap:wrap}
+.bar button{font:inherit;font-weight:700;border:1px solid var(--pessego);background:var(--pessego);color:var(--vinho);border-radius:8px;padding:6px 12px;cursor:pointer}
+.bar button.ghost{background:transparent;color:var(--pessego)}
+.bar button:focus-visible,.copy:focus-visible{outline:2px solid var(--marfim);outline-offset:2px}
+.bar .count{margin-left:auto;font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.progress{height:3px;background:#2A1B21} .progress i{display:block;height:100%;background:var(--pessego);transition:width .25s}
+.notes{display:none;background:var(--areia);color:var(--tinta);border-top:3px solid var(--coral);padding:12px 18px;font-size:1rem;line-height:1.5;max-height:26vh;overflow:auto}
+.notes b{font:700 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+body.show-notes .notes{display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+.fill{min-height:calc(var(--u)*60);background:var(--papel);border:1px dashed var(--coral);border-radius:calc(var(--u)*10);padding:calc(var(--u)*12) calc(var(--u)*16);font:400 calc(var(--u)*22)/1.4 var(--sans);color:var(--tinta);outline:none}
+.fill:focus{border-style:solid;background:#fff}
+.fill:empty::before{content:attr(data-ph);color:#A39790}
+.dark .fill{background:var(--vinho2);border-color:var(--pessego);color:var(--marfim)}
+.dark .fill:empty::before{color:var(--suave-sobre-vinho)}
+.qa{display:grid;grid-template-columns:1fr 1fr 1fr;gap:calc(var(--u)*18)}
+.qa label{display:grid;gap:calc(var(--u)*10);align-content:start;font:400 calc(var(--u)*26)/1.25 var(--serif);color:var(--marfim)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*14);border-top:calc(var(--u)*3) solid var(--pessego);padding-top:calc(var(--u)*24)}
+.timeline div{display:grid;gap:calc(var(--u)*8);align-content:start}
+.timeline b{font:700 calc(var(--u)*17)/1 var(--sans);letter-spacing:.14em;color:var(--pessego)}
+.timeline h4{font:400 calc(var(--u)*32)/1.15 var(--serif);color:var(--marfim)}
+.timeline p{font-size:calc(var(--u)*20);line-height:1.4;color:var(--claro-sobre-vinho)}
+.voice{font:400 italic calc(var(--u)*40)/1.3 var(--serif);color:var(--vinho);border-left:calc(var(--u)*5) solid var(--coral);padding-left:calc(var(--u)*28);max-width:40ch}
+.voice small{display:block;margin-top:calc(var(--u)*10);font:700 calc(var(--u)*16)/1 var(--sans);font-style:normal;letter-spacing:.14em;color:var(--coral)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*16)}
+.kpis div{background:var(--papel);border:1px solid var(--linha);border-radius:calc(var(--u)*16);padding:calc(var(--u)*22);display:grid;gap:calc(var(--u)*6);align-content:start}
+.kpis strong{font:400 calc(var(--u)*76)/1 var(--serif);color:var(--vinho);font-variant-numeric:tabular-nums}
+.kpis span{font-size:calc(var(--u)*20);line-height:1.35;color:var(--cinza)}
+.plan3{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*16)}
+.plan3 div{border:1px solid #ffffff2e;background:var(--vinho2);border-radius:calc(var(--u)*16);padding:calc(var(--u)*24);display:grid;gap:calc(var(--u)*10);align-content:start}
+.plan3 .L{font:400 calc(var(--u)*56)/1 var(--serif);color:var(--pessego)}
+.plan3 h4{font:700 calc(var(--u)*16)/1.2 var(--sans);letter-spacing:.12em;color:var(--marfim)}
+.plan3 li{font-size:calc(var(--u)*21);line-height:1.4;color:var(--claro-sobre-vinho);display:grid;grid-template-columns:calc(var(--u)*26) 1fr}
+.plan3 li::before{content:"—";color:var(--pessego)}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*16)}
+.kit div{background:var(--papel);border:1px solid var(--linha);border-radius:calc(var(--u)*16);padding:calc(var(--u)*22) calc(var(--u)*26);display:grid;gap:calc(var(--u)*8);align-content:start}
+.kit .k{font:700 calc(var(--u)*15)/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.kit h4{font:400 calc(var(--u)*28)/1.15 var(--serif);color:var(--vinho)}
+.kit p{font-size:calc(var(--u)*20);line-height:1.4;color:var(--cinza)}
+.val{font:700 calc(var(--u)*15)/1 var(--sans);letter-spacing:.1em;color:var(--coral);background:#F3DCD4;border-radius:999px;padding:calc(var(--u)*6) calc(var(--u)*12);display:inline-block}
+.dark .val{background:#ffffff1f;color:var(--pessego)}
+</style>
+
+
+<div class="deck">
+<div class="progress"><i id="prog"></i></div>
+<div class="stage">
+
+<!-- 01 -->
+<section class="slide dark">
+  <div class="in">
+    <p class="eyebrow">Mentoria · Camilla Salinas · Encerramento</p>
+    <div class="logo" style="margin-top:calc(var(--u)*30)"><small>CAMILA</small><span>LONARO</span></div>
+    <div class="grow"></div>
+    <h1>Da execução operacional<br><span class="ac it">à visão estratégica.</span></h1>
+    <p class="lead" style="color:var(--marfim)">O que você construiu, o que você leva e como você segue a partir daqui.</p>
+  </div>
+  <div class="foot"><span>CAMILA LONARO / MÉTODO LONARO</span><span>01</span></div>
+</section>
+
+<!-- 02 -->
+<section class="slide dark">
+  <div class="in">
+    <p class="eyebrow">A nossa jornada</p>
+    <h2>Do primeiro encontro <span class="ac it">ao encerramento.</span></h2>
+    <div class="grow"></div>
+    <div class="timeline">
+      <div><b>07/10</b><h4>O ponto de partida</h4><p>Primeira conversa: trajetória, momento de carreira e objetivos.</p></div>
+      <div><b>14/10</b><h4>A leitura validada</h4><p>Seu dia a dia no Movidesk e no Everest, o monitor de transações e os gargalos do fluxo.</p></div>
+      <div><b>27/10</b><h4>Método e IA na prática</h4><p>Método LONARO, primeiro uso do Claude, análise dos 316 chamados e proposta de triagem de ruído.</p></div>
+      <div><b>06/11</b><h4>Encerramento</h4><p>O que mudou, o que você leva e o seu plano para seguir.</p></div>
+    </div>
+    <div class="grow"></div>
+  </div>
+  <div class="foot"><span>CAMILA LONARO / MÉTODO LONARO</span><span>02</span></div>
+</section>
+
+<!-- 03 -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Onde você estava · suas palavras em 14/10</p>
+    <div class="grow"></div>
+    <p class="voice">"Eu sei que eu tenho uma grande experiência, mas eu não sei me vender tanto."<small>CAMILLA SALINAS</small></p>
+    <p class="voice">"Gosto bastante da área de CS. Essa questão de inteligência artificial me chama muita atenção."<small>CAMILLA SALINAS</small></p>
+    <div class="grow"></div>
+  </div>
+  <div class="foot"><span>CAMILA LONARO / MÉTODO LONARO</span><span>03</span></div>
+</section>
+
+<!-- 04 -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">L · Leitura · o que validamos juntas</p>
+    <h2>O desafio não era aprender do zero. <span class="ac it">Era transformar o que você já sabe.</span></h2>
+    <div class="grow"></div>
+    <ul class="items">
+      <li><span class="n">—</span><div><h4>Cerca de 10 anos com sistemas, processos e suporte.</h4><p>Muito trânsito entre áreas, organização e experiência operacional.</p></div></li>
+      <li><span class="n">—</span><div><h4>Um trabalho sofisticado que ficava invisível.</h4><p>Diagnóstico de API, logs, testes e soluções "por fora" que não viravam indicador nem história.</p></div></li>
+      <li><span class="n">—</span><div><h4>Uma crença que pesava.</h4><p>A ideia de que a falta de diploma limitaria o seu crescimento.</p></div></li>
+    </ul>
+  </div>
+  <div class="foot"><span>CAMILA LONARO / MÉTODO LONARO</span><span>04</span></div>
+</section>
+
+<!-- 05 -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">O case real · monitor de transações</p>
+    <h2 style="font-size:calc(var(--u)*52)">Você mapeou um fluxo <span class="ac it">de ponta a ponta.</span></h2>
+    <div class="grow"></div>
+    <div class="blocks">
+      <div><b>O PROBLEMA</b><p>Vendas dos PDVs que não chegam via API, e só se descobre quando o cliente reclama.</p></div>
+      <div><b>O FLUXO</b><p>Chamado, base do cliente, monitor, logs, senha, testes, nova exportação.</p></div>
+      <div><b>O GARGALO</b><p>Validação do líder técnico sobrecarregado antes de seguir para desenvolvimento.</p></div>
+      <div><b>A FALTA</b><p>Nenhum monitoramento automático e nenhum indicador do setor.</p></div>
+      <div><b>O PADRÃO</b><p>Um cliente com 7 filiais e o mesmo problema em pelo menos 2.</p></div>
+      <div><b>O VALOR</b><p>É uma das maiores demandas do setor para onde você vai.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>CAMILA LONARO / MÉTODO LONARO</span><span>05</span></div>
+</section>
+
+<!-- 06 -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">O · Oportunidade · o case de 27/10</p>
+    <h2 style="font-size:calc(var(--u)*52)">316 chamados de mar/2024 a out/2026. <span class="ac it">O que os dados mostraram.</span></h2>
+    <div class="grow"></div>
+    <div class="kpis">
+      <div><strong>72%</strong><span>dos chamados envolvem um único cliente (227 de 316).</span></div>
+      <div><strong>102</strong><span>dos 227 desse cliente são correção de bug: a fila depende do desenvolvimento.</span></div>
+      <div><strong>47</strong><span>são ruído: lixo, aberto por engano, chat sem definição ou teste.</span></div>
+      <div><strong>27</strong><span>vêm de falta de conhecimento do cliente: espaço para base de conhecimento.</span></div>
+    </div>
+    <p class="closing">A proposta que nasceu daí: filtrar o ruído na entrada. Baixo esforço, alto impacto.</p>
+  </div>
+  <div class="foot"><span>CAMILA LONARO / MÉTODO LONARO</span><span>06</span></div>
+</section>
+
+<!-- 06b -->
+<section class="slide dark">
+  <div class="in">
+    <p class="eyebrow">O aprendizado que fica</p>
+    <h2>A pergunta "como sabemos disso?" <span class="ac it">vale também para a IA.</span></h2>
+    <div class="grow"></div>
+    <table>
+      <tr><th style="color:var(--pessego)">Indicador</th><th style="color:var(--pessego)">A IA disse na sessão</th><th style="color:var(--pessego)">Recontagem na planilha</th></tr>
+      <tr><td style="color:var(--marfim)">Bugs do cliente principal</td><td style="color:var(--claro-sobre-vinho)">112</td><td style="color:var(--claro-sobre-vinho)">102</td></tr>
+      <tr><td style="color:var(--marfim)">Chamados de ruído</td><td style="color:var(--claro-sobre-vinho)">58 (18%)</td><td style="color:var(--claro-sobre-vinho)">47 (15%), conforme o critério de ruído</td></tr>
+    </table>
+    <div class="grow"></div>
+    <p class="closing">A IA acelera a análise. Quem garante o número é você.</p>
+  </div>
+  <div class="foot"><span>CAMILA LONARO / MÉTODO LONARO</span><span>07</span></div>
+</section>
+
+<!-- 06c -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">A sua pergunta de 27/10</p>
+    <h2 style="font-size:calc(var(--u)*52)">"Como levar isso de forma estratégica <span class="ac it">sem parecer invasiva?"</span></h2>
+    <div class="grow"></div>
+    <ul class="items">
+      <li><span class="n">1</span><div><h4>Comece pelo problema, não pela ferramenta.</h4><p>Leve "18% da entrada é ruído e consome tempo de triagem", não "usei IA". O dado abre a porta; a ferramenta é detalhe.</p></div></li>
+      <li><span class="n">2</span><div><h4>Use o que a empresa já permite.</h4><p>Relatório personalizado do Movidesk, planilha e dados anonimizados. Nada de conectar sistemas ou dados sensíveis sem autorização.</p></div></li>
+      <li><span class="n">3</span><div><h4>Proponha um piloto pequeno, com meta.</h4><p>Quatro semanas para a triagem de ruído, saindo de cerca de 15% a 18% para menos de 5%. Pequeno para aprovar, mensurável para provar.</p></div></li>
+    </ul>
+  </div>
+  <div class="foot"><span>CAMILA LONARO / MÉTODO LONARO</span><span>08</span></div>
+</section>
+
+<!-- 07 -->
+<section class="slide dark">
+  <div class="in">
+    <p class="eyebrow">O que você aprendeu a fazer</p>
+    <h2>Cinco habilidades <span class="ac it">que ficam com você.</span></h2>
+    <div class="grow"></div>
+    <ul class="items">
+      <li><span class="n">1</span><div><h4>Ler antes de resolver.</h4><p>Perguntar "o que realmente está acontecendo?" antes de propor solução.</p></div></li>
+      <li><span class="n">2</span><div><h4>Separar percepção de evidência.</h4><p>Perguntar "como sabemos disso?" e ir buscar o dado.</p></div></li>
+      <li><span class="n">3</span><div><h4>Priorizar com critério.</h4><p>Impacto, recorrência e esforço, em vez de ordem de chegada.</p></div></li>
+      <li><span class="n">4</span><div><h4>Usar a IA com contexto.</h4><p>Os 4 degraus: perguntar, contextualizar, analisar e construir.</p></div></li>
+      <li><span class="n">5</span><div><h4>Transformar análise em comunicação.</h4><p>Um resumo executivo que mostra o seu trabalho para quem decide.</p></div></li>
+    </ul>
+  </div>
+  <div class="foot"><span>CAMILA LONARO / MÉTODO LONARO</span><span>09</span></div>
+</section>
+
+<!-- 08 -->
+<section class="slide dark">
+  <div class="in">
+    <p class="eyebrow">Sua vez · ao vivo</p>
+    <h2>O que mudou <span class="ac it">em você?</span></h2>
+    <div class="grow"></div>
+    <div class="qa">
+      <label>O que você faz hoje que não fazia antes da mentoria?<div class="fill" contenteditable="true" id="r1" data-ph="Um exemplo concreto"></div></label>
+      <label>Qual foi o seu maior aprendizado?<div class="fill" contenteditable="true" id="r2" data-ph="Com as suas palavras"></div></label>
+      <label>Como você se apresentaria hoje, em uma frase?<div class="fill" contenteditable="true" id="r3" data-ph="Seu novo pitch"></div></label>
+    </div>
+    <div class="grow"></div>
+  </div>
+  <div class="foot"><span>CAMILA LONARO / MÉTODO LONARO</span><span>10</span></div>
+</section>
+
+<!-- 09 -->
+<section class="slide dark">
+  <div class="in">
+    <p class="eyebrow">Como você segue · as próximas etapas do método</p>
+    <h2>Você já fez L e O. <span class="ac it">Agora é com você.</span></h2>
+    <div class="grow"></div>
+    <div class="plan3">
+      <div><span class="L">N</span><h4>NECESSIDADE · PRÓXIMOS 30 DIAS</h4><ul><li>Começar no setor novo e mapear a demanda</li><li>Pedir a documentação das APIs</li><li>Fechar a matrícula de janeiro em processos gerenciais</li></ul></div>
+      <div><span class="L">A + R</span><h4>ACELERAÇÃO E REALIZAÇÃO · 60 DIAS</h4><ul><li>Rodar o piloto de triagem de ruído por 4 semanas</li><li>Montar o relatório semanal de chamados com IA</li><li>Apresentar a proposta e os números para a gestora</li></ul></div>
+      <div><span class="L">O</span><h4>ORGANIZAÇÃO · 90 DIAS</h4><ul><li>Rotina semanal de prioridades com a IA, como você pediu em 27/10</li><li>Base de conhecimento para os casos de falta de conhecimento</li><li>Atualizar o LinkedIn com os resultados</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>CAMILA LONARO / MÉTODO LONARO</span><span>11</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Seu kit para levar</p>
+    <h2>Tudo o que você precisa <span class="ac it">para continuar sozinha.</span></h2>
+    <div class="grow"></div>
+    <div class="kit">
+      <div><p class="k">Perguntas de bolso</p><h4>"O que realmente está acontecendo?" · "Como sabemos disso?" · "Onde a mudança gera mais valor?"</h4></div>
+      <div><p class="k">Prompts LONARO</p><h4>Leitura, Oportunidade e resumo executivo</h4><p>Os pedidos que você já usou, prontos para reaproveitar em qualquer problema.</p></div>
+      <div><p class="k">Planilha e pesquisa de mercado</p><h4>Sua base de evidência</h4><p>316 chamados organizados e o panorama de mercado de suporte e Customer Success.</p></div>
+      <div><p class="k">Regra de ouro</p><h4>Nada de dados reais de cliente, senhas ou documentos internos na IA</h4><p>Anonimize e confira a política da empresa.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>CAMILA LONARO / MÉTODO LONARO</span><span>12</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="in">
+    <p class="eyebrow">Sua opinião importa</p>
+    <h2>Me ajuda a deixar <span class="ac it">esta jornada ainda melhor?</span></h2>
+    <div class="grow"></div>
+    <ul class="items">
+      <li><span class="n">1</span><div><h4>O que mais fez diferença para você?</h4></div></li>
+      <li><span class="n">2</span><div><h4>O que poderia ter sido diferente?</h4></div></li>
+      <li><span class="n">3</span><div><h4>Para quem você recomendaria esta experiência?</h4></div></li>
+    </ul>
+  </div>
+  <div class="foot"><span>CAMILA LONARO / MÉTODO LONARO</span><span>13</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide dark">
+  <div class="in">
+    <p class="eyebrow">Método LONARO</p>
+    <div class="grow"></div>
+    <h1>Tecnologia executa.<br><span class="ac it">Liderança forma.</span></h1>
+    <p class="lead" style="color:var(--marfim)">Obrigada pela confiança, Camilla. O próximo passo é seu.</p>
+    <div class="grow"></div>
+    <div class="contact"><span><b>Camila Lonaro</b> · Método LONARO</span><span><b>E-mail</b> lonaro.inspiracoes@gmail.com</span><span><b>WhatsApp</b> (11) 95710-4690</span></div>
+  </div>
+  <div class="foot"><span>CAMILA LONARO / MÉTODO LONARO</span><span>14</span></div>
+</section>
+
+</div>
+
+<div class="bar">
+  <button class="ghost" id="prev" type="button">Anterior</button>
+  <button id="next" type="button">Próximo</button>
+  
+  <span class="count" id="count"></span>
+</div>
+</div>
+<script>
+const slides=[...document.querySelectorAll(".slide")];let i=0;
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle("on",k===i));
+document.getElementById("count").textContent=String(i+1).padStart(2,"0")+" / "+slides.length;
+document.getElementById("prog").style.width=((i+1)/slides.length*100)+"%";
+
+try{history.replaceState(null,"","#"+(i+1))}catch(e){}}
+document.getElementById("prev").onclick=()=>show(i-1);
+document.getElementById("next").onclick=()=>show(i+1);
+
+document.querySelectorAll(".fill").forEach(f=>{try{const v=localStorage.getItem("enc-"+f.id);if(v)f.textContent=v}catch(e){}f.addEventListener("input",()=>{try{localStorage.setItem("enc-"+f.id,f.textContent)}catch(e){}})});
+document.addEventListener("keydown",e=>{
+ if(e.target.isContentEditable)return;
+ if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();show(i+1)}
+ else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();show(i-1)}
+ 
+ else if(e.key==="f"||e.key==="F"){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+});
+show((parseInt(location.hash.slice(1),10)||1)-1);
+</script>
+
+
+</html>
