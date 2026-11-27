@@ -1,0 +1,38 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Painel de visitas</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F1E9;--card:#FBF9F5;--ink:#292321;--vinho:#3B1F2B;--muted:#6B605B;--line:#D9D0C7;--accent:#A95443;--ok:#2F7A55}
+@media (prefers-color-scheme:dark){:root{--bg:#1F1418;--card:#2A1C22;--ink:#F1E8E2;--vinho:#F5F1E9;--muted:#C9B5B8;--line:#4A3540;--accent:#E8A38B;--ok:#7CC4A0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));display:grid;gap:24px}
+h1{font:400 clamp(2rem,5vw,3rem)/1.1 "Fraunces",Georgia,serif;color:var(--vinho);margin:0}
+.eyebrow{font:700 .75rem/1 "DM Sans",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:16px}
+.card h2{font:400 1.4rem/1.2 "Fraunces",Georgia,serif;color:var(--vinho);margin:0}
+.live{display:flex;align-items:center;gap:10px;font-size:1.05rem}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dot.on{background:var(--ok);box-shadow:0 0 0 6px rgba(47,122,85,.2)}
+.big{font:400 3.4rem/1 "Fraunces",Georgia,serif;color:var(--vinho);font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row div{display:grid;gap:4px}.row b{font:400 1.8rem/1 "Fraunces",Georgia,serif;font-variant-numeric:tabular-nums}
+.row span,.small{font-size:.9rem;color:var(--muted);margin:0}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<p class="eyebrow">Mentoria · Camilla Salinas</p>
+<h1>Painel de visitas</h1>
+<p class="small" id="status">Carregando os números…</p>
+<div class="grid" id="grid"></div>
+<p class="small">Online agora: quem esteve com a página aberta nos últimos 2 minutos. Visitantes: navegadores diferentes. Visitas: retornos com mais de 30 minutos de intervalo. A contagem começou em 26/11/2026.</p>
+</main>
+<script>
+var URL="https://oforvdjbaqsmqzquxgjx.supabase.co/rest/v1/rpc/estatisticas_visitas",KEY="sb_publishable_YOQHFmZXZXuDRijoOm6x5Q_2NyMYgOc";
+var NOMES={"encerramento":"Encerramento da mentoria","guia-ia":"Guia de IA"};
+function fmt(t){if(!t)return"nenhuma ainda";var d=new Date(t);return d.toLocaleDateString("pt-BR")+" às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}
+function load(){fetch(URL,{method:"POST",headers:{"apikey":KEY,"Content-Type":"application/json"},body:"{}"}).then(function(r){if(!r.ok)throw r;return r.json()}).then(function(rows){
+var g=document.getElementById("grid");g.innerHTML="";rows.forEach(function(r){var on=Number(r.online_agora);
+var c=document.createElement("div");c.className="card";c.innerHTML='<h2></h2><div class="live"><span class="dot'+(on>0?' on':'')+'"></span><span class="big">'+on+'</span><span>online agora</span></div><div class="row"><div><b>'+Number(r.visitantes)+'</b><span>visitantes</span></div><div><b>'+Number(r.visitas)+'</b><span>visitas</span></div></div><p class="small">Última atividade: '+fmt(r.ultima_visita)+'</p>';
+c.querySelector("h2").textContent=NOMES[r.pagina]||r.pagina;g.appendChild(c)});
+document.getElementById("status").textContent="Atualizado às "+new Date().toLocaleTimeString("pt-BR")+". Atualiza sozinho a cada 15 segundos."}).catch(function(){document.getElementById("status").textContent="Não consegui buscar os números agora. Tento de novo em 15 segundos."})}
+load();setInterval(load,15000);
+</script></body></html>
